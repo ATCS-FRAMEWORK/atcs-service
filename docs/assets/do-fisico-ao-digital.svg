@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1500" viewBox="0 0 1200 1500">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0a0b0d"/>
+      <stop offset="100%" stop-color="#111316"/>
+    </linearGradient>
+    <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2a2e34"/>
+      <stop offset="100%" stop-color="#16191d"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#d97a1f"/>
+      <stop offset="100%" stop-color="#9e5410"/>
+    </linearGradient>
+    <style>
+      .t-title { font-family: 'Montserrat', 'Inter', sans-serif; font-weight: 600; fill: #e8e8e8; letter-spacing: 3px; }
+      .t-sub { font-family: 'Inter', sans-serif; fill: #8a8f98; letter-spacing: 1px; }
+      .t-num { font-family: 'IBM Plex Mono', monospace; font-weight: 600; fill: #d97a1f; }
+      .t-label { font-family: 'IBM Plex Mono', monospace; fill: #d6d6d6; font-weight: 500; }
+      .t-desc { font-family: 'Inter', sans-serif; fill: #8a8f98; font-size: 14px; }
+      .box { fill: url(#metal); stroke: #2f343b; stroke-width: 1.5; }
+      .box-accent { stroke: #d97a1f; stroke-width: 1.5; }
+      .line { stroke: #4a4f56; stroke-width: 1.5; fill: none; }
+      .arrow { fill: #8a8f98; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="1500" fill="url(#bg)"/>
+  <rect x="30" y="30" width="1140" height="1440" fill="none" stroke="#1c1f24" stroke-width="1"/>
+
+  <rect x="80" y="80" width="6" height="64" fill="url(#accent)"/>
+  <text x="104" y="110" class="t-title" font-size="30">DO FÍSICO AO DIGITAL</text>
+  <text x="104" y="142" class="t-sub" font-size="18">ARQUITETURA DE INTEGRIDADE E PERSISTÊNCIA · ATCS TECNOLOGIAS RF</text>
+  <line x1="80" y1="180" x2="1120" y2="180" stroke="#22262b" stroke-width="1"/>
+
+  <g transform="translate(300, 230)">
+    <rect class="box box-accent" width="600" height="110" rx="4"/>
+    <text x="30" y="40" class="t-num" font-size="16">01</text>
+    <text x="70" y="40" class="t-label" font-size="18">ELÉTRON / TENSÃO / CLOCK</text>
+    <text x="70" y="68" class="t-desc">Base física: sinal elétrico, tensão e temporização.</text>
+    <text x="70" y="90" class="t-desc">Risco: glitch, fault injection, undervolt/overclock.</text>
+  </g>
+  <line x1="600" y1="340" x2="600" y2="390" class="line"/>
+  <polygon points="594,390 606,390 600,400" class="arrow"/>
+
+  <g transform="translate(300, 400)">
+    <rect class="box box-accent" width="600" height="110" rx="4"/>
+    <text x="30" y="40" class="t-num" font-size="16">02</text>
+    <text x="70" y="40" class="t-label" font-size="18">BARRAMENTO FÍSICO · SPI / I2C / JTAG</text>
+    <text x="70" y="68" class="t-desc">Canal entre chips e periféricos.</text>
+    <text x="70" y="90" class="t-desc">Risco: interposer, leitura/gravação indevida.</text>
+  </g>
+  <line x1="600" y1="510" x2="600" y2="560" class="line"/>
+  <polygon points="594,560 606,560 600,570" class="arrow"/>
+
+  <g transform="translate(300, 570)">
+    <rect class="box box-accent" width="600" height="110" rx="4"/>
+    <text x="30" y="40" class="t-num" font-size="16">03</text>
+    <text x="70" y="40" class="t-label" font-size="18">HARDWARE / CPU / GPU / CONTROLADORAS</text>
+    <text x="70" y="68" class="t-desc">Processamento e identidade do dispositivo.</text>
+    <text x="70" y="90" class="t-desc">Risco: clonagem de MAC/UUID, adulteração de placa.</text>
+  </g>
+  <line x1="600" y1="680" x2="600" y2="730" class="line"/>
+  <polygon points="594,730 606,730 600,740" class="arrow"/>
+
+  <g transform="translate(300, 740)">
+    <rect class="box box-accent" width="600" height="110" rx="4"/>
+    <text x="30" y="40" class="t-num" font-size="16">04</text>
+    <text x="70" y="40" class="t-label" font-size="18">FIRMWARE / UEFI / BOOT</text>
+    <text x="70" y="68" class="t-desc">Código que roda antes do sistema operacional.</text>
+    <text x="70" y="90" class="t-desc">Risco: bootkit, UEFI rootkit, persistência abaixo do SO.</text>
+  </g>
+  <line x1="600" y1="850" x2="600" y2="900" class="line"/>
+  <polygon points="594,900 606,900 600,910" class="arrow"/>
+
+  <g transform="translate(300, 910)">
+    <rect class="box" width="600" height="110" rx="4"/>
+    <text x="30" y="40" class="t-num" font-size="16">05</text>
+    <text x="70" y="40" class="t-label" font-size="18">KERNEL / SISTEMA OPERACIONAL</text>
+    <text x="70" y="68" class="t-desc">Mediação de acesso a hardware, memória e rede.</text>
+    <text x="70" y="90" class="t-desc">Risco: rootkit, escalonamento de privilégio.</text>
+  </g>
+  <line x1="600" y1="1020" x2="600" y2="1070" class="line"/>
+  <polygon points="594,1070 606,1070 600,1080" class="arrow"/>
+
+  <g transform="translate(300, 1080)">
+    <rect class="box" width="600" height="110" rx="4"/>
+    <text x="30" y="40" class="t-num" font-size="16">06</text>
+    <text x="70" y="40" class="t-label" font-size="18">APLICAÇÃO / CREDENCIAIS / CHAVES</text>
+    <text x="70" y="68" class="t-desc">Software, chaves, certificados e autenticação.</text>
+    <text x="70" y="90" class="t-desc">Risco: CVE explorada, credenciais comprometidas.</text>
+  </g>
+  <line x1="600" y1="1190" x2="600" y2="1240" class="line"/>
+  <polygon points="594,1240 606,1240 600,1250" class="arrow"/>
+
+  <g transform="translate(300, 1250)">
+    <rect class="box" width="600" height="110" rx="4"/>
+    <text x="30" y="40" class="t-num" font-size="16">07</text>
+    <text x="70" y="40" class="t-label" font-size="18">NUVEM / REDE / TELEMETRIA</text>
+    <text x="70" y="68" class="t-desc">Distribuição, coleta de dados e comunicação externa.</text>
+    <text x="70" y="90" class="t-desc">Risco: dependência de terceiros, cadeia de suprimentos.</text>
+  </g>
+
+  <text x="600" y="1420" text-anchor="middle" class="t-sub" font-size="16" letter-spacing="2">DO ELÉTRON AO DADO · SEM INTERMEDIÁRIOS · ATCS TECNOLOGIAS RF</text>
+</svg>

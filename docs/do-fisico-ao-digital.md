@@ -15,12 +15,4 @@ Corrigir software (patch de CVE) não remove persistência instalada abaixo do s
 
 ## 2. Do Elétron ao Dado
 
-```mermaid
-flowchart TD
-    A[Elétron / Tensão / Clock] --> B[Barramento SPI / I2C / JTAG]
-    B --> C[Hardware / CPU / GPU / Controladoras]
-    C --> D[Firmware / UEFI / Boot]
-    D --> E[Kernel / Sistema Operacional]
-    E --> F[Aplicação / Credenciais / Chaves]
-    F --> G[Nuvem / Rede / Telemetria]
-```
+![Do Físico ao Digital — Arquitetura de Integridade e Persistência](./assets/do-fisico-ao-digital.svg)
