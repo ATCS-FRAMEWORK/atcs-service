@@ -16,3 +16,5 @@ Corrigir software (patch de CVE) não remove persistência instalada abaixo do s
 ## 2. Do Elétron ao Dado
 
 ![Do Físico ao Digital — Arquitetura de Integridade e Persistência](./assets/do-fisico-ao-digital.svg)
+
+[Abrir visualização 3D interativa](https://atcs-framework.github.io/atcs-service/visualizacao-3d.html)

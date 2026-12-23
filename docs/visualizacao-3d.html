@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>ATCS — Do Físico ao Digital (3D)</title>
+  <style>
+    html, body {
+      margin: 0;
+      height: 100%;
+      background: #0a0b0d;
+      overflow: hidden;
+      font-family: "IBM Plex Mono", "Courier New", monospace;
+      color: #e8e8e8;
+    }
+    canvas { display: block; }
+    #hud {
+      position: fixed;
+      left: 24px;
+      top: 24px;
+      z-index: 10;
+      pointer-events: none;
+      max-width: calc(100vw - 48px);
+    }
+    #hud h1 {
+      font-size: 14px;
+      letter-spacing: 3px;
+      margin: 0 0 6px;
+      font-weight: 600;
+      color: #e8e8e8;
+    }
+    #hud .sub {
+      font-size: 11px;
+      color: #8a8f98;
+      letter-spacing: 1px;
+    }
+    #legend {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      z-index: 10;
+      font-size: 10px;
+      color: #8a8f98;
+      line-height: 1.6;
+      text-align: right;
+      pointer-events: none;
+      background: linear-gradient(90deg, transparent, rgba(10,11,13,.72));
+      padding-left: 18px;
+    }
+    #legend b {
+      color: #d97a1f;
+      font-weight: 600;
+    }
+    @media (max-width: 700px) {
+      #hud { left: 14px; top: 14px; }
+      #hud h1 { font-size: 11px; letter-spacing: 2px; }
+      #hud .sub { max-width: 280px; font-size: 9px; }
+      #legend {
+        right: 14px;
+        bottom: 14px;
+        font-size: 8px;
+        line-height: 1.45;
+      }
+    }
+  </style>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <div id="hud">
+    <h1>ATCS TECNOLOGIAS RF</h1>
+    <div class="sub">DO FÍSICO AO DIGITAL · ARQUITETURA DE INTEGRIDADE E PERSISTÊNCIA</div>
+  </div>
+  <div id="legend" aria-label="Camadas da arquitetura">
+    <div><b>01</b> Elétron / Tensão / Clock</div>
+    <div><b>02</b> Barramento SPI / I2C / JTAG</div>
+    <div><b>03</b> Hardware / CPU / GPU</div>
+    <div><b>04</b> Firmware / UEFI / Boot</div>
+    <div><b>05</b> Kernel / SO</div>
+    <div><b>06</b> Aplicação / Credenciais</div>
+    <div><b>07</b> Nuvem / Rede / Telemetria</div>
+  </div>
+
+  <script type="module">
+    import * as THREE from "three";
+    import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+    import { EffectComposer } from "three/addons/postprocessing/EffectComposer.js";
+    import { RenderPass } from "three/addons/postprocessing/RenderPass.js";
+    import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js";
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x0a0b0d);
+    scene.fog = new THREE.FogExp2(0x0a0b0d, 0.018);
+
+    const camera = new THREE.PerspectiveCamera(45, innerWidth / innerHeight, 0.1, 200);
+    camera.position.set(9, 7, 14);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true });
+    renderer.setSize(innerWidth, innerHeight);
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.08;
+    document.body.appendChild(renderer.domElement);
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.autoRotate = true;
+    controls.autoRotateSpeed = 0.5;
+    controls.enablePan = false;
+    controls.minDistance = 8;
+    controls.maxDistance = 28;
+    controls.target.set(0, 0.2, 0);
+
+    scene.add(new THREE.AmbientLight(0x707783, 1.15));
+    const key = new THREE.DirectionalLight(0xffffff, 2.2);
+    key.position.set(10, 14, 8);
+    scene.add(key);
+    const rim = new THREE.PointLight(0xd97a1f, 55, 40);
+    rim.position.set(-8, 4, -6);
+    scene.add(rim);
+
+    const layers = [
+      "ELÉTRON / TENSÃO / CLOCK",
+      "BARRAMENTO SPI / I2C / JTAG",
+      "HARDWARE / CPU / GPU",
+      "FIRMWARE / UEFI / BOOT",
+      "KERNEL / SISTEMA OPERACIONAL",
+      "APLICAÇÃO / CREDENCIAIS",
+      "NUVEM / REDE / TELEMETRIA"
+    ];
+    const group = new THREE.Group();
+    scene.add(group);
+    const mats = [];
+
+    layers.forEach((label, i) => {
+      const geo = new THREE.BoxGeometry(7.2, 0.28, 4.6);
+      const accent = i < 4;
+      const mat = new THREE.MeshStandardMaterial({
+        color: 0x1a1e23,
+        metalness: 0.88,
+        roughness: 0.32,
+        emissive: accent ? 0x3a1f08 : 0x0c1014,
+        emissiveIntensity: accent ? 1.2 : 0.5,
+        transparent: true,
+        opacity: 0.92
+      });
+      mats.push(mat);
+
+      const mesh = new THREE.Mesh(geo, mat);
+      mesh.position.y = (3 - i) * 1.05;
+      mesh.userData.label = label;
+      group.add(mesh);
+
+      const edges = new THREE.LineSegments(
+        new THREE.EdgesGeometry(geo),
+        new THREE.LineBasicMaterial({
+          color: accent ? 0xd97a1f : 0x343a43,
+          transparent: true,
+          opacity: accent ? 0.95 : 0.72
+        })
+      );
+      edges.position.copy(mesh.position);
+      group.add(edges);
+    });
+
+    const pulse = new THREE.PointLight(0xffa040, 18, 8);
+    pulse.position.set(0, 3.2, 2.6);
+    scene.add(pulse);
+
+    const coreGeo = new THREE.SphereGeometry(0.11, 16, 16);
+    const coreMat = new THREE.MeshBasicMaterial({ color: 0xffa040 });
+    const core = new THREE.Mesh(coreGeo, coreMat);
+    scene.add(core);
+
+    const pGeo = new THREE.BufferGeometry();
+    const pCount = 420;
+    const pPos = new Float32Array(pCount * 3);
+    for (let i = 0; i < pCount; i++) {
+      pPos[i * 3] = (Math.random() - 0.5) * 12;
+      pPos[i * 3 + 1] = (Math.random() - 0.5) * 10;
+      pPos[i * 3 + 2] = (Math.random() - 0.5) * 9;
+    }
+    pGeo.setAttribute("position", new THREE.BufferAttribute(pPos, 3));
+    const particles = new THREE.Points(pGeo, new THREE.PointsMaterial({
+      color: 0x7f8792,
+      size: 0.025,
+      transparent: true,
+      opacity: 0.55,
+      sizeAttenuation: true
+    }));
+    scene.add(particles);
+
+    const composer = new EffectComposer(renderer);
+    composer.addPass(new RenderPass(scene, camera));
+    const bloom = new UnrealBloomPass(
+      new THREE.Vector2(innerWidth, innerHeight),
+      0.72,
+      0.58,
+      0.82
+    );
+    composer.addPass(bloom);
+
+    const clock = new THREE.Clock();
+    function animate() {
+      requestAnimationFrame(animate);
+      const t = clock.getElapsedTime();
+
+      const phase = (t * 0.35) % 1;
+      const y = 3.2 - phase * 6.5;
+      pulse.position.set(0, y, 2.6);
+      core.position.set(0, y, 2.6);
+      pulse.intensity = 12 + Math.sin(t * 6) * 6;
+      core.scale.setScalar(1 + Math.sin(t * 6) * 0.22);
+
+      mats.forEach((mat, i) => {
+        if (i < 4) mat.emissiveIntensity = 0.9 + Math.sin(t * 2 + i) * 0.5;
+      });
+
+      group.rotation.y = Math.sin(t * 0.2) * 0.12;
+      particles.rotation.y = t * 0.018;
+      controls.update();
+      composer.render();
+    }
+    animate();
+
+    addEventListener("resize", () => {
+      camera.aspect = innerWidth / innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(innerWidth, innerHeight);
+      composer.setSize(innerWidth, innerHeight);
+    });
+  </script>
+</body>
+</html>
